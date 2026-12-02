@@ -446,14 +446,11 @@ spec:
         - "false"
     - matrix:
         params:
-        - name: OCP_VERSION
+        - name: CELL
           value:
-          - $(tasks.fbc-fips-prepare.results.OCP_VERSIONS[*])
-        - name: BUCKET_INDEX
-          value:
-          - $(tasks.fbc-fips-prepare.results.BUCKET_INDICES[*])
+          - $(tasks.fbc-fips-prepare.results.CELLS[*])
       name: fbc-fips-check
-      displayName: "FIPS check: OCP $(params.OCP_VERSION) bucket $(params.BUCKET_INDEX)"
+      displayName: "FIPS check: cell $(params.CELL)"
       params:
       - name: BUCKETS_ARTIFACT
         value: $(tasks.fbc-fips-prepare.results.BUCKETS_ARTIFACT)
