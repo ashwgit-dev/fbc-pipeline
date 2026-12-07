@@ -450,7 +450,7 @@ spec:
           value:
           - $(tasks.fbc-fips-prepare.results.BUCKET_IDS[*])
       name: fbc-fips-check
-      displayName: "FIPS check bucket"
+      displayName: "FIPS check: bucket $(params.BUCKET_ID)"
       params:
       - name: BUCKETS_ARTIFACT
         value: $(tasks.fbc-fips-prepare.results.BUCKETS_ARTIFACT)
