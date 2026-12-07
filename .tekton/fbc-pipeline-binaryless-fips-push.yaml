@@ -427,7 +427,7 @@ spec:
       - name: ociStorage
         value: $(params.output-image).fips-buckets
       - name: NUM_BUCKETS
-        value: "2"
+        value: "3"
       runAfter:
       - build-image-index
       taskRef:
@@ -446,11 +446,11 @@ spec:
         - "false"
     - matrix:
         params:
-        - name: CELL
+        - name: BUCKET_ID
           value:
-          - $(tasks.fbc-fips-prepare.results.CELLS[*])
+          - $(tasks.fbc-fips-prepare.results.BUCKET_IDS[*])
       name: fbc-fips-check
-      displayName: "FIPS check: cell $(params.CELL)"
+      displayName: "FIPS check bucket"
       params:
       - name: BUCKETS_ARTIFACT
         value: $(tasks.fbc-fips-prepare.results.BUCKETS_ARTIFACT)
