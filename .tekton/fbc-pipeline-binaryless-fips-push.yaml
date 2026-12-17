@@ -437,7 +437,7 @@ spec:
         - name: revision
           value: add-binaryless-support-fips
         - name: pathInRepo
-          value: task/fbc-fips-prepare-oci-ta/0.2/fbc-fips-prepare-oci-ta.yaml
+          value: task/fbc-fips-prepare-oci-ta/0.1/fbc-fips-prepare-oci-ta.yaml
         resolver: git
       when:
       - input: $(params.skip-checks)
@@ -446,11 +446,11 @@ spec:
         - "false"
     - matrix:
         params:
-        - name: BUCKET_ID
+        - name: BUCKET_INDEX
           value:
-          - $(tasks.fbc-fips-prepare.results.BUCKET_IDS[*])
+          - $(tasks.fbc-fips-prepare.results.BUCKET_INDICES[*])
       name: fbc-fips-check
-      displayName: "FIPS check: bucket $(params.BUCKET_ID)"
+      displayName: "FIPS check: bucket $(params.BUCKET_INDEX)"
       params:
       - name: BUCKETS_ARTIFACT
         value: $(tasks.fbc-fips-prepare.results.BUCKETS_ARTIFACT)
@@ -465,7 +465,7 @@ spec:
         - name: revision
           value: add-binaryless-support-fips
         - name: pathInRepo
-          value: task/fbc-fips-check-matrix-based-oci-ta/0.2/fbc-fips-check-matrix-based-oci-ta.yaml
+          value: task/fbc-fips-check-matrix-based-oci-ta/0.1/fbc-fips-check-matrix-based-oci-ta.yaml
         resolver: git
       when:
       - input: $(params.skip-checks)
